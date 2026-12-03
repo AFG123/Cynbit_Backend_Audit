@@ -15,6 +15,8 @@ Both Blog responses included the `no-store` cache directive.
 
 ## 2. What I found
 
+No security issue was confirmed in the public Careers and Blog traffic I observed. I did not test authentication, authorization, or input validation.
+
 **Most of the Blog wait happened before the download started.** On the Blog listing, the browser waited 1.33 s for the first byte, about 73% of the 1.82 s request. Downloading the response took 0.64 ms. When I clicked the article, the browser waited 1.51 s for the first byte and downloaded the response in 0.44 ms. Making these responses smaller would address very little of the time I measured. The wait includes network travel, so I would check server timings before choosing a fix.
 
 **Careers prepared a job link in advance.** The request for /careers/backend-developer had the header `next-router-prefetch: 1`. Its response contained the route name and job slug. This explains why a job URL appeared while I was browsing the listings. On Blog, I also saw one article request before clicking and a second on click. I didn't compare their bodies, so I can't say the article content was downloaded twice. I would keep the current link behavior based on this evidence.
